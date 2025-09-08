@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Upload and Traffic Monitoring</title>
+    <style>
+        /* General styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            text-align: center;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.5em;
+            margin-top: 20px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form styles */
+        form {
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            border-color: #007BFF;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        /* Processed image */
+        .processed-image {
+            margin-top: 20px;
+        }
+
+        .processed-image h3 {
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 5px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Prediction and safety message */
+        .message {
+            margin-top: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 15px;
+            color: #555;
+        }
+
+        .message p {
+            font-size: 1.2em;
+            margin: 0;
+        }
+
+        /* Additional styling for image size */
+        img {
+            max-width: 640px;
+            max-height: 480px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Upload Videos for Traffic Monitoring</h1>
+
+    <form action="{% url 'Deploy_9' %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="video1">Select Video 1:</label>
+            <input type="file" id="video1" name="video1" accept="video/*" required>
+        </div>
+        <div class="form-group">
+            <label for="video2">Select Video 2:</label>
+            <input type="file" id="video2" name="video2" accept="video/*" required>
+        </div>
+        <div class="form-group">
+            <label for="video3">Select Video 3:</label>
+            <input type="file" id="video3" name="video3" accept="video/*" required>
+        </div>
+        <div class="form-group">
+            <label for="video4">Select Video 4:</label>
+            <input type="file" id="video4" name="video4" accept="video/*" required>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Upload and Monitor</button>
+        </div>
+    </form>
+
+    
+
+   
+    <div class="message">
+        {% for signal_time in signal_times %}
+        <p>Signal Time for Video {{ loop.index }}: {{ signal_time }} seconds</p>
+        {% endfor %}
+    </div>
+    
+
+</div>
+
+</body>
+</html>
